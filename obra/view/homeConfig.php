@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once("../model/Entity.class.php");
+$Entity = new Entity();
 ?>
 <!DOCTYPE html>
 <html lang="pt-Br">
@@ -65,19 +67,16 @@ session_start();
                                     <div class="new-page-holder">
                                         <div class="split23">
                                             <div class="button-circle-holder bola-perfil" id="bolaPerfil2">
-                                                <input type="text" name="usuarioMini" id="usuarioMini"
-                                                    value=
-                                                    
-                                                    <?php 
-                                                    
-                                                    if (isset($_SESSION["usuarioLogado"])) {
-                                                        echo $_SESSION["usuarioLogado"];
-                                                    } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                        echo $_COOKIE["usuarioLogado"];
-                                                    }
-                                                    
-                                                    
-                                                    ?>>
+                                                <input type="text" name="usuarioMini" id="usuarioMini" value=<?php
+
+                                                if (isset($_SESSION["usuarioLogado"])) {
+                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+                                                } else if (isset($_COOKIE["usuarioLogado"])) {
+                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
+                                                }
+
+
+                                                ?>>
                                             </div>
                                         </div>
                                     </div>
@@ -163,6 +162,7 @@ session_start();
     include_once("offcanvasMaldito.php");
     ?>
 
+    <script src="../assets/js/correcaoRedirect.js"></script>
 
 </body>
 

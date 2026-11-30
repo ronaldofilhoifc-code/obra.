@@ -9,6 +9,8 @@ $senha = $_POST["senha"];
 $email = $_POST["email"];
 $tipoDeConta = $_POST["tipoDeConta"];
 
+$usuario = trim($usuario);
+
 $dicionario = [
 
 "nomeCompleto" => $nomeCompleto,

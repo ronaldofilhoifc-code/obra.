@@ -71,6 +71,7 @@ function popupar() {
         document.getElementById("data").value,
         document.getElementById("titulo").value,
         document.getElementById("materiais").value,
+        document.getElementById("categoria").value,
         document.getElementById("descricao").value
     ];
 
@@ -111,7 +112,8 @@ function popupar() {
     document.getElementById("jorge-data").value = autor[1];
     document.getElementById("jorge-titulo").value = autor[2];
     document.getElementById("jorge-materiais").value = autor[3];
-    document.getElementById("jorge-descricao").value = autor[4];
+    document.getElementById("jorge-categoria").value = autor[4]
+    document.getElementById("jorge-descricao").value = autor[5];
 
 
     // Mostra o popup

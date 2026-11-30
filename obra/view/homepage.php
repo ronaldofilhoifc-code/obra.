@@ -1,5 +1,10 @@
 <?php
 session_start();
+require_once("../model/Entity.class.php");
+$Entity = new Entity();
+
+// echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-Br">
@@ -69,9 +74,9 @@ session_start();
                                                     value=<?php
 
                                                             if (isset($_SESSION["usuarioLogado"])) {
-                                                                echo $_SESSION["usuarioLogado"];
+                                                                echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
                                                             } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                                echo $_COOKIE["usuarioLogado"];
+                                                                echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
                                                             }
 
 
@@ -182,31 +187,6 @@ session_start();
 
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Navegação da barra lateral (estes handlers estavam ausentes da homepage).
-            var editar = document.getElementById("botaoeditmain");
-            if (editar) editar.addEventListener("click", function() {
-                window.location.href = "postagem.php";
-            });
-
-            var inicio = document.querySelector(".homeA");
-            if (inicio) inicio.addEventListener("click", function() {
-                window.location.href = "homepage.php";
-            });
-
-            var perfil = document.querySelector(".perfilA");
-            if (perfil) perfil.addEventListener("click", function() {
-                window.location.href = "homePerfil.php";
-            });
-
-            // Abre/fecha o botão de sair ao clicar no avatar.
-            var avatar = document.getElementById("bolaPerfil2");
-            var sair = document.getElementById("sairPratico");
-            if (avatar && sair) {
-                avatar.addEventListener("click", function() {
-                    sair.style.display = (sair.style.display === "flex") ? "none" : "flex";
-                });
-            }
 
             // Alterna notificações sem provocar navegação para o topo.
             var sino = document.querySelector(".sino2 a");
@@ -229,8 +209,10 @@ session_start();
                     campo.focus();
                 }
             });
-        });
+
+
     </script>
+    <script src="../assets/js/correcaoRedirect.js"></script>
 
 </body>
 

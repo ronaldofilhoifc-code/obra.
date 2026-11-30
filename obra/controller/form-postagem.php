@@ -48,7 +48,8 @@ $autordaobra = [
     "materiaisDaObra" => $_POST["materiaisDaObra"],
     "autorDaObra" => $_POST["autorDaObra"],
     "caminhoImagem" => $caminho,
-    "id_usuario" => $_POST["id_usuario"]
+    "id_usuario" => $_POST["id_usuario"],
+    "nomeCategoria" => $_POST["categoriaDaObra"]
 
 ];
 
