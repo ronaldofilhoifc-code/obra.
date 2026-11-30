@@ -23,7 +23,8 @@ create table publicacao (
     autorDaObra varchar(500),
     caminhoImagem varchar(500),
     id_usuario int not null,
-    foreign key (id_usuario) references usuario(id_usuario)
+    foreign key (id_usuario) references usuario(id_usuario),
+    nomeCategoria varchar(500)
     
 );
 
@@ -52,25 +53,7 @@ create table comentario (
 
 );
 
-create table categoria (
 
-    id_categoria int not null primary key AUTO_INCREMENT,
-    nomeCategoria varchar(50)
-
-);
-
-create table publicacao_categoria (
-
-	id_associativa int not null AUTO_INCREMENT,
-    id_publicacao int not null,
-    id_categoria int not null,
-    
-    primary key (id_associativa, id_publicacao, id_categoria),
-    
-    foreign key (id_publicacao) references publicacao(id_publicacao),
-    foreign key (id_categoria) references categoria(id_categoria)
-
-);
 
 insert into usuario (nomeCompleto, usuario, email, senha, tipoDeConta, eAdmin) 
 values ('admin', 'admin', 'admin@gmail.com', 'admin', 'artista', 1);

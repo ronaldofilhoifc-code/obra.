@@ -1,5 +1,10 @@
 <?php
 session_start();
+require_once("../model/Entity.class.php");
+$Entity = new Entity();
+
+// echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-Br">
@@ -69,9 +74,9 @@ session_start();
                                                     value=<?php
 
                                                             if (isset($_SESSION["usuarioLogado"])) {
-                                                                echo $_SESSION["usuarioLogado"];
+                                                                echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
                                                             } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                                echo $_COOKIE["usuarioLogado"];
+                                                                echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
                                                             }
 
 
