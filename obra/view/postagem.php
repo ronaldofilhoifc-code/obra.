@@ -29,17 +29,7 @@ $EntidadePublicacao = new Entity();
             <div class="col-md-12 confirm-boot pop-up" id="pop-up">
                 <div class="mensagem-pop">
                     <form id="form-publicacao" class="form-popup" method="post" action="../controller/form-postagem.php" enctype="multipart/form-data">
-                        <!-- <div class="close-holder">
-                        <div class="fechar-holder" id="fechar">
-                            <img src="../assets/imagem/fechar.png" class="fechar-holder">
-                        </div>
-                        <div class="reciboImg-holder">
-
-                        </div>
-                        <div class="fechar-holder">
-                            
-                        </div>
-                    </div> -->
+                        
                         <div class="close-holder">
                             <div class="fechar-holder" id="fechar">
                                 <img src="../assets/imagem/fechar.png" class="fechar-holder">
@@ -280,6 +270,7 @@ $EntidadePublicacao = new Entity();
 
 
         <script src="../assets/js/popup-postagem.js"></script>
+        <script src="../assets/js/correcaoRedirect.js"></script>
 
 
 </body>

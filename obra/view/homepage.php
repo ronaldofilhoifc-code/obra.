@@ -182,31 +182,6 @@ session_start();
 
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Navegação da barra lateral (estes handlers estavam ausentes da homepage).
-            var editar = document.getElementById("botaoeditmain");
-            if (editar) editar.addEventListener("click", function() {
-                window.location.href = "postagem.php";
-            });
-
-            var inicio = document.querySelector(".homeA");
-            if (inicio) inicio.addEventListener("click", function() {
-                window.location.href = "homepage.php";
-            });
-
-            var perfil = document.querySelector(".perfilA");
-            if (perfil) perfil.addEventListener("click", function() {
-                window.location.href = "homePerfil.php";
-            });
-
-            // Abre/fecha o botão de sair ao clicar no avatar.
-            var avatar = document.getElementById("bolaPerfil2");
-            var sair = document.getElementById("sairPratico");
-            if (avatar && sair) {
-                avatar.addEventListener("click", function() {
-                    sair.style.display = (sair.style.display === "flex") ? "none" : "flex";
-                });
-            }
 
             // Alterna notificações sem provocar navegação para o topo.
             var sino = document.querySelector(".sino2 a");
@@ -229,8 +204,10 @@ session_start();
                     campo.focus();
                 }
             });
-        });
+
+
     </script>
+    <script src="../assets/js/correcaoRedirect.js"></script>
 
 </body>
 

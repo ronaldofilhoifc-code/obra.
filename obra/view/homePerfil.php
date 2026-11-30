@@ -186,7 +186,7 @@ session_start();
     include_once("offcanvasMaldito.php");
     ?>
 
-
+    <script src="../assets/js/correcaoRedirect.js"></script>
 
 
 </body>

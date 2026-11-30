@@ -23,12 +23,11 @@ function h($v)
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/homepage.css">
     <style>
+        
         .admin-usuarios {
             padding: 30px;
             background-color: #f0e8e6;
             border-radius: 25px;
-            
-
         }
 
         .admin-usuarios .table-wrap {

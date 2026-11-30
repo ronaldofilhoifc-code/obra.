@@ -30,49 +30,6 @@ $(document).ready(function () {
 
     });
 
-    // redirect da mainpage para a tela de edição de publicações
-
-    $("#botaoeditmain").click(function (e) {
-
-        e.preventDefault();
-
-        window.location.href = "postagem.php";
-
-    });
-
-    // redirect da tela de dição de publicações para a mainpage
-
-    $("#botaoedit").click(function (e) {
-
-        e.preventDefault();
-
-        window.location.href = "homepage.php";
-
-    });
-
-    // Botões da tela principal que te levam para o início / perfil / configurações
-
-    // botão de início
-
-    $(".homeA").click(function (event) {
-
-        event.preventDefault();
-
-        window.location.href = "homepage.php";
-
-    });
-
-    // botão de perfil
-
-    $(".perfilA").click(function (event) {
-
-        event.preventDefault();
-
-        window.location.href = "homePerfil.php";
-
-    });
-
-    // botão de configurações
 
 
 
@@ -80,7 +37,6 @@ $(document).ready(function () {
 
     let flagtipos = 0;
     let artista = 0;
-    let amante = 0;
 
     function liberaBotao() {
 
