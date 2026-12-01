@@ -114,9 +114,9 @@ class Entity extends Conexao
         }
 
         if ($primaEspaco != 0) {
-            return $string[0].$string[$primaEspaco+1];
+            return strtoupper($string[0].$string[$primaEspaco+1]);
         } else {
-            return $string[0].$string[1];
+            return strtoupper($string[0].$string[1]);
         }
 
 

@@ -70,14 +70,14 @@ $Entity = new Entity();
                                             <div class="button-circle-holder bola-perfil" id="bolaPerfil2">
                                                 <input type="text" name="usuarioMini" id="usuarioMini" value=<?php
 
-                                                if (isset($_SESSION["usuarioLogado"])) {
-                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
-                                                } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
-                                                }
+                                                                                                                if (isset($_SESSION["usuarioLogado"])) {
+                                                                                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+                                                                                                                } else if (isset($_COOKIE["usuarioLogado"])) {
+                                                                                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
+                                                                                                                }
 
 
-                                                ?>>
+                                                                                                                ?>>
                                             </div>
                                         </div>
                                     </div>
@@ -103,17 +103,10 @@ $Entity = new Entity();
                             <div class="itens-holder">
                                 <div class="split75">
 
-                                    <div class="super-input-holder">
+                                    <div class="super-input-holder perfil-titulo">
 
-                                        <div class="lupa-icon" id="a">
-                                            <img src="../assets/imagem/lupa.png" class="icone-sininho responsive"
-                                                draggable="false">
-                                        </div>
-                                        <div class="input-holder">
-                                            <input type="text" id="pesquisaPerfil" class="input-pesquisa"
-                                                placeholder="Pesquise algo sobre seu perfil!">
-                                        </div>
 
+                                        <p>seu perfil.</p>
 
                                     </div>
 
@@ -124,7 +117,7 @@ $Entity = new Entity();
                                 </div>
                                 <div class="split25">
                                     <div class="botao-holder">
-                                        <button class="btn btn-danger" id="botao-enviar-pesquisa">Pesquisar</button>
+
                                     </div>
                                     <div class="sinos-holder-70">
                                         <div class="icone-sininho">
@@ -143,15 +136,13 @@ $Entity = new Entity();
                                 </div>
                             </div>
                         </div>
-                        <div class="nome-obra-holder" id="titulo">
-                            <p>seu perfil.</p>
-                        </div>
-                        <div class="obras-holder" id="principal">
+
+                        <div class="obras-holder holder-perfil" id="principal">
 
 
 
 
-                            <div class="mimdepapai">
+                            <div class="mimdepapai informacoes-etiqueta">
                                 <div class="split50">
 
                                     <?php
@@ -169,9 +160,28 @@ $Entity = new Entity();
 
                                 <div class="split50">
 
+                                    <div class="fotografia3x4">
+                                        <?php
 
+                                        if (isset($_SESSION["usuarioLogado"])) {
+                                            echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+                                        } else if (isset($_COOKIE["usuarioLogado"])) {
+                                            echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
+                                        }
+
+
+                                        ?>
+                                    </div>
 
                                 </div>
+                            </div>
+
+                            <div class="linha-etiqueta-postagens">
+
+                            </div>
+
+                            <div class="informacoes-etiqueta" id="imagens">
+
                             </div>
 
                         </div>
