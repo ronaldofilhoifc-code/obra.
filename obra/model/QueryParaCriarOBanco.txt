@@ -10,7 +10,7 @@ create table usuario (
     senha varchar(50),
     tipoDeConta varchar(50),
     eAdmin boolean default false,
-    fotoDePerfil default '' varchar(50)
+    fotoDePerfil varchar(500)
 
 );
 

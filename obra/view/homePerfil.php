@@ -2,6 +2,13 @@
 session_start();
 require_once("../model/Entity.class.php");
 $Entity = new Entity();
+
+if ($_SESSION["resetar"]) { // teve um erro
+    unset($_SESSION["erroImagem"]);
+} else {
+    $_SESSION["erroCheck"] = 0;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -22,6 +29,20 @@ $Entity = new Entity();
 </head>
 
 <body>
+
+    <input type="hidden" name="deuerro" id="deuErro" value="<?php
+
+                                                if (isset($_SESSION["erroImagem"])) {
+                                                    echo $_SESSION["erroImagem"];
+                                                    $_SESSION["resetar"] = true;
+                                                } else {
+                                                    echo "";
+                                                    $_SESSION["resetar"] = false;
+                                                }
+
+
+                                                ?>">
+    <input type="hidden" name="primeira" id="primeira" value="<?php echo $_SESSION["erroCheck"] ?>">
 
     <div class="container-fluid color">
         <div class="row knocktotheleft">
@@ -97,7 +118,7 @@ $Entity = new Entity();
             </div>
 
             <div class="col-md-11 main-boot">
-                <form name="form-perfil" class="form-pesquisa">
+                <div class="form-pesquisa">
                     <div class="info-holder">
                         <div class="pesquisa-holder">
                             <div class="itens-holder">
@@ -158,19 +179,32 @@ $Entity = new Entity();
                                     ?>
                                 </div>
 
-                                <div class="split50">
+                                <div class="split50 hollow">
 
                                     <div class="fotografia3x4">
-                                        <?php
+                                        <form enctype="multipart/form-data" name="form-pfp" class="form-pfp" method="post" action="../controller/uploadPFP.php" enctype="multipart/form-data">
+                                            <div class="camadaLetras">
+                                                <?php
 
-                                        if (isset($_SESSION["usuarioLogado"])) {
-                                            echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
-                                        } else if (isset($_COOKIE["usuarioLogado"])) {
-                                            echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
-                                        }
+                                                if (isset($_SESSION["usuarioLogado"])) {
+                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+                                                } else if (isset($_COOKIE["usuarioLogado"])) {
+                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
+                                                }
 
+                                                ?>
+                                            </div>
+                                            <div class="camadaInput" id="clickAppear">
+                                                <input type="file" class="inputPFP" name="inputPFP">
+                                            </div>
 
-                                        ?>
+                                    </div>
+                                    <div class="botao-secreto-upload" id="pfpUpload">
+
+                                        <div class="separa50" id="button-holder"><button type="submit">teste</button></div>
+                                        <div class="separa50" id="error-holder"></div>
+
+                                        </form>
                                     </div>
 
                                 </div>
@@ -186,7 +220,7 @@ $Entity = new Entity();
 
                         </div>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
@@ -196,6 +230,7 @@ $Entity = new Entity();
     ?>
 
     <script src="../assets/js/correcaoRedirect.js"></script>
+    <script src="../assets/js/pfpConfirm.js"></script>
 
 
 </body>
