@@ -1,4 +1,5 @@
 
+
 if (document.getElementById("deuErro").value == "" && document.getElementById("primeira").value == 0) {
     document.getElementById("pfpUpload").style.display = "none";
 } else {
@@ -17,3 +18,15 @@ if (document.getElementById("deuErro") == "" ) {
 document.getElementById("clickAppear").addEventListener("click", function(){
     document.getElementById("pfpUpload").style.display = "flex";
 });
+document.getElementById("inputPFP").addEventListener("change", function(){
+    // alert("teste");
+
+    let arquivo = this.files[0];
+    let imagemURL = URL.createObjectURL(arquivo);
+
+    console.log(imagemURL);
+
+    document.getElementById("georgeWashington").style.backgroundImage = "url("+imagemURL+")";
+});
+
+

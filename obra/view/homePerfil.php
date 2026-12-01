@@ -3,7 +3,7 @@ session_start();
 require_once("../model/Entity.class.php");
 $Entity = new Entity();
 
-if ($_SESSION["resetar"]) { // teve um erro
+if (isset($_SESSION["resetar"]) && $_SESSION["resetar"]) { // teve um erro
     unset($_SESSION["erroImagem"]);
 } else {
     $_SESSION["erroCheck"] = 0;
@@ -32,16 +32,17 @@ if ($_SESSION["resetar"]) { // teve um erro
 
     <input type="hidden" name="deuerro" id="deuErro" value="<?php
 
-                                                if (isset($_SESSION["erroImagem"])) {
-                                                    echo $_SESSION["erroImagem"];
-                                                    $_SESSION["resetar"] = true;
-                                                } else {
-                                                    echo "";
-                                                    $_SESSION["resetar"] = false;
-                                                }
+    if (isset($_SESSION["erroImagem"])) {
+        echo $_SESSION["erroImagem"];
+        $_SESSION["resetar"] = true;
+    } else {
+        echo "";
+        $_SESSION["resetar"] = false;
+    }
 
 
-                                                ?>">
+    ?>">
+
     <input type="hidden" name="primeira" id="primeira" value="<?php echo $_SESSION["erroCheck"] ?>">
 
     <div class="container-fluid color">
@@ -84,27 +85,7 @@ if ($_SESSION["resetar"]) { // teve um erro
                                     Perfil
                                 </div>
                             </div>
-                            <div class="new-page-holder comely">
-                                <div class="split23">
-                                    <div class="new-page-holder">
-                                        <div class="split23">
-                                            <div class="button-circle-holder bola-perfil" id="bolaPerfil2">
-                                                <input type="text" name="usuarioMini" id="usuarioMini" value=<?php
-
-                                                                                                                if (isset($_SESSION["usuarioLogado"])) {
-                                                                                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
-                                                                                                                } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                                                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
-                                                                                                                }
-
-
-                                                                                                                ?>>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                            <?php include(__DIR__ . "/profileAvatar.php"); ?>
                             <div class="new-page-holder esconde-esconde" id="sairPratico">
 
                                 <form name="unico" action="../controller/logoff.php">
@@ -166,23 +147,31 @@ if ($_SESSION["resetar"]) { // teve um erro
                             <div class="mimdepapai informacoes-etiqueta">
                                 <div class="split50">
 
-                                    <?php
+                                <?php
 
+echo "clique na foto de perfil para editá-la, ".$_SESSION["usuarioLogado"]."!";
 
+                                ?>
+                                
+                                
 
-                                    if (isset($_COOKIE["usuarioLogado"])) {
-                                        echo $_COOKIE["usuarioLogado"] . "cookie";
-                                    } else if (isset($_SESSION["usuarioLogado"])) {
-                                        echo $_SESSION["usuarioLogado"] . "sessão";
-                                    }
+                                    
 
-                                    ?>
                                 </div>
 
                                 <div class="split50 hollow">
 
                                     <div class="fotografia3x4">
-                                        <form enctype="multipart/form-data" name="form-pfp" class="form-pfp" method="post" action="../controller/uploadPFP.php" enctype="multipart/form-data">
+                                        <form enctype="multipart/form-data" name="form-pfp" class="form-pfp"
+                                            method="post" action="../controller/uploadPFP.php"
+                                            enctype="multipart/form-data">
+                                            <input type="hidden" name="usuarioLegal" value="<?php
+                                            if (isset($_COOKIE["usuarioLogado"])) {
+                                                echo $_COOKIE["usuarioLogado"];
+                                            } else if (isset($_SESSION["usuarioLogado"])) {
+                                                echo $_SESSION["usuarioLogado"];
+                                            }
+                                            ?>">
                                             <div class="camadaLetras">
                                                 <?php
 
@@ -194,14 +183,21 @@ if ($_SESSION["resetar"]) { // teve um erro
 
                                                 ?>
                                             </div>
+                                            <div class="camadaImagem" id="georgeWashington"
+                                                style="background-image: url('<?php echo htmlspecialchars($avatarPhotoPath, ENT_QUOTES, "UTF-8"); ?>');">
+
+                                            </div>
                                             <div class="camadaInput" id="clickAppear">
-                                                <input type="file" class="inputPFP" name="inputPFP">
+
+                                                <input type="file" class="inputPFP" name="imagem" id="inputPFP">
                                             </div>
 
                                     </div>
                                     <div class="botao-secreto-upload" id="pfpUpload">
 
-                                        <div class="separa50" id="button-holder"><button type="submit">teste</button></div>
+                                        <div class="separa50" id="button-holder"><button type="submit"
+                                                class="pfp-submit">Atualizar Foto de Perfil</button>
+                                        </div>
                                         <div class="separa50" id="error-holder"></div>
 
                                         </form>
