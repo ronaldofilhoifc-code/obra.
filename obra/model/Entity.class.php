@@ -19,6 +19,18 @@ class Entity extends Conexao
         return $statement->fetchAll(); //transforma a tabela do banco em um vetor 
     }
 
+    public function updateOneUserColumn($coluna, $novoValor, $nomeDoUser)
+    {
+        $pdo = parent::getInstance();
+        $sql = "UPDATE usuario SET $coluna = '$novoValor' where usuario = '$nomeDoUser'";
+
+        $statement = $pdo->query($sql);
+        $statement->execute(); //-> : acessar um método ou uma propriedade
+
+        
+
+    }
+
     //Listar
     public function listEmprestadoLivro($table, $titulo)
     {
@@ -62,12 +74,12 @@ class Entity extends Conexao
         $statement->execute();
     }
 
-    public function getInfo($table, $id)
+    public function getInfoUser($table, $nome)
     {
         $pdo = parent::getInstance();
-        $sql = "SELECT * FROM $table WHERE id = :id";
+        $sql = "SELECT * FROM $table WHERE usuario = :nome";
         $statement = $pdo->prepare($sql);
-        $statement->bindValue(":id", $id);
+        $statement->bindValue(":nome", $nome);
         $statement->execute();
 
         return $statement->fetchAll();
@@ -114,9 +126,9 @@ class Entity extends Conexao
         }
 
         if ($primaEspaco != 0) {
-            return $string[0].$string[$primaEspaco+1];
+            return strtoupper($string[0].$string[$primaEspaco+1]);
         } else {
-            return $string[0].$string[1];
+            return strtoupper($string[0].$string[1]);
         }
 
 

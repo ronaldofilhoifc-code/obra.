@@ -65,28 +65,7 @@ $Entity = new Entity();
                                     Perfil
                                 </div>
                             </div>
-                            <div class="new-page-holder comely">
-                                <div class="split23">
-                                    <div class="new-page-holder">
-                                        <div class="split23">
-                                            <div class="button-circle-holder bola-perfil" id="bolaPerfil2">
-                                                <input type="text" name="usuarioMini" id="usuarioMini"
-                                                    value=<?php
-
-                                                            if (isset($_SESSION["usuarioLogado"])) {
-                                                                echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
-                                                            } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                                echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
-                                                            }
-
-
-                                                            ?>>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                            <?php include(__DIR__ . "/profileAvatar.php"); ?>
                             <div class="new-page-holder esconde-esconde" id="sairPratico">
 
                                 <form name="unico" action="../controller/logoff.php">

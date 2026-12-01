@@ -2,6 +2,13 @@
 session_start();
 require_once("../model/Entity.class.php");
 $Entity = new Entity();
+
+if (isset($_SESSION["resetar"]) && $_SESSION["resetar"]) { // teve um erro
+    unset($_SESSION["erroImagem"]);
+} else {
+    $_SESSION["erroCheck"] = 0;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -22,6 +29,21 @@ $Entity = new Entity();
 </head>
 
 <body>
+
+    <input type="hidden" name="deuerro" id="deuErro" value="<?php
+
+    if (isset($_SESSION["erroImagem"])) {
+        echo $_SESSION["erroImagem"];
+        $_SESSION["resetar"] = true;
+    } else {
+        echo "";
+        $_SESSION["resetar"] = false;
+    }
+
+
+    ?>">
+
+    <input type="hidden" name="primeira" id="primeira" value="<?php echo $_SESSION["erroCheck"] ?>">
 
     <div class="container-fluid color">
         <div class="row knocktotheleft">
@@ -63,27 +85,7 @@ $Entity = new Entity();
                                     Perfil
                                 </div>
                             </div>
-                            <div class="new-page-holder comely">
-                                <div class="split23">
-                                    <div class="new-page-holder">
-                                        <div class="split23">
-                                            <div class="button-circle-holder bola-perfil" id="bolaPerfil2">
-                                                <input type="text" name="usuarioMini" id="usuarioMini" value=<?php
-
-                                                if (isset($_SESSION["usuarioLogado"])) {
-                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
-                                                } else if (isset($_COOKIE["usuarioLogado"])) {
-                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
-                                                }
-
-
-                                                ?>>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
+                            <?php include(__DIR__ . "/profileAvatar.php"); ?>
                             <div class="new-page-holder esconde-esconde" id="sairPratico">
 
                                 <form name="unico" action="../controller/logoff.php">
@@ -97,23 +99,16 @@ $Entity = new Entity();
             </div>
 
             <div class="col-md-11 main-boot">
-                <form name="form-perfil" class="form-pesquisa">
+                <div class="form-pesquisa">
                     <div class="info-holder">
                         <div class="pesquisa-holder">
                             <div class="itens-holder">
                                 <div class="split75">
 
-                                    <div class="super-input-holder">
+                                    <div class="super-input-holder perfil-titulo">
 
-                                        <div class="lupa-icon" id="a">
-                                            <img src="../assets/imagem/lupa.png" class="icone-sininho responsive"
-                                                draggable="false">
-                                        </div>
-                                        <div class="input-holder">
-                                            <input type="text" id="pesquisaPerfil" class="input-pesquisa"
-                                                placeholder="Pesquise algo sobre seu perfil!">
-                                        </div>
 
+                                        <p>seu perfil.</p>
 
                                     </div>
 
@@ -124,7 +119,7 @@ $Entity = new Entity();
                                 </div>
                                 <div class="split25">
                                     <div class="botao-holder">
-                                        <button class="btn btn-danger" id="botao-enviar-pesquisa">Pesquisar</button>
+
                                     </div>
                                     <div class="sinos-holder-70">
                                         <div class="icone-sininho">
@@ -143,40 +138,85 @@ $Entity = new Entity();
                                 </div>
                             </div>
                         </div>
-                        <div class="nome-obra-holder" id="titulo">
-                            <p>seu perfil.</p>
-                        </div>
-                        <div class="obras-holder" id="principal">
+
+                        <div class="obras-holder holder-perfil" id="principal">
 
 
 
 
-                            <div class="mimdepapai">
+                            <div class="mimdepapai informacoes-etiqueta">
                                 <div class="split50">
 
-                                    <?php
+                                <?php
 
+echo "clique na foto de perfil para editá-la, ".$_SESSION["usuarioLogado"]."!";
 
+                                ?>
+                                
+                                
 
-                                    if (isset($_COOKIE["usuarioLogado"])) {
-                                        echo $_COOKIE["usuarioLogado"] . "cookie";
-                                    } else if (isset($_SESSION["usuarioLogado"])) {
-                                        echo $_SESSION["usuarioLogado"] . "sessão";
-                                    }
+                                    
 
-                                    ?>
                                 </div>
 
-                                <div class="split50">
+                                <div class="split50 hollow">
 
+                                    <div class="fotografia3x4">
+                                        <form enctype="multipart/form-data" name="form-pfp" class="form-pfp"
+                                            method="post" action="../controller/uploadPFP.php"
+                                            enctype="multipart/form-data">
+                                            <input type="hidden" name="usuarioLegal" value="<?php
+                                            if (isset($_COOKIE["usuarioLogado"])) {
+                                                echo $_COOKIE["usuarioLogado"];
+                                            } else if (isset($_SESSION["usuarioLogado"])) {
+                                                echo $_SESSION["usuarioLogado"];
+                                            }
+                                            ?>">
+                                            <div class="camadaLetras">
+                                                <?php
 
+                                                if (isset($_SESSION["usuarioLogado"])) {
+                                                    echo $Entity->formatIniciais($_SESSION["usuarioLogado"]);
+                                                } else if (isset($_COOKIE["usuarioLogado"])) {
+                                                    echo $Entity->formatIniciais($_COOKIE["usuarioLogado"]);
+                                                }
+
+                                                ?>
+                                            </div>
+                                            <div class="camadaImagem" id="georgeWashington"
+                                                style="background-image: url('<?php echo htmlspecialchars($avatarPhotoPath, ENT_QUOTES, "UTF-8"); ?>');">
+
+                                            </div>
+                                            <div class="camadaInput" id="clickAppear">
+
+                                                <input type="file" class="inputPFP" name="imagem" id="inputPFP">
+                                            </div>
+
+                                    </div>
+                                    <div class="botao-secreto-upload" id="pfpUpload">
+
+                                        <div class="separa50" id="button-holder"><button type="submit"
+                                                class="pfp-submit">Atualizar Foto de Perfil</button>
+                                        </div>
+                                        <div class="separa50" id="error-holder"></div>
+
+                                        </form>
+                                    </div>
 
                                 </div>
                             </div>
 
+                            <div class="linha-etiqueta-postagens">
+
+                            </div>
+
+                            <div class="informacoes-etiqueta" id="imagens">
+
+                            </div>
+
                         </div>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
@@ -186,6 +226,7 @@ $Entity = new Entity();
     ?>
 
     <script src="../assets/js/correcaoRedirect.js"></script>
+    <script src="../assets/js/pfpConfirm.js"></script>
 
 
 </body>
